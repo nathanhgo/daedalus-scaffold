@@ -602,21 +602,21 @@ cd meu-projeto
 
         <ul class="pillars">
           <li class="pillar">
-            <span class="pillar-num">01 / ESPECIFICAÇÃO</span>
-            <h3>Formulários preenchíveis por humano ou IA</h3>
+            <span class="pillar-num">01 / ITERATIVO (NÃO CASCATA)</span>
+            <h3>Especificação Just-in-Time em fatias verticais</h3>
             <p>
-              Todos os 12 documentos de <code>specs/</code> seguem formato de formulário com campo de
-              status (<code>rascunho</code>, <code>em preenchimento</code>, <code>confirmado</code>).
-              Preencha offline sem gastar tokens ou peça para o agente entrevistar você.
+              Você não preenche 12 arquivos antes de codar: fecha o essencial na Onda 1
+              (<code>idea.md</code>, <code>stack.md</code> e Fase 1 ponta a ponta no
+              <code>mvp.md</code>) e evolui os demais documentos conforme o projeto cresce.
             </p>
           </li>
           <li class="pillar">
-            <span class="pillar-num">02 / PORTABILIDADE</span>
-            <h3>Fonte única para todo harness</h3>
+            <span class="pillar-num">02 / MULTI-AGENTE E PORTABILIDADE</span>
+            <h3>Fonte única sequencial e paralela</h3>
             <p>
-              <code>AGENTS.md</code> centraliza a identidade e o mapa de leitura sob demanda;
-              <code>CLAUDE.md</code> aponta para <code>@AGENTS.md</code> em uma linha. Troque entre
-              Antigravity, Claude Code, Codex ou Cursor sem reescrever regras.
+              <code>AGENTS.md</code> + <code>CLAUDE.md</code> permitem trocar entre Antigravity,
+              Claude Code, Codex ou Cursor sem reescrever regras, e <code>30-multi-agent.md</code>
+              organiza workers paralelos em worktrees com escrita centralizada de estado.
             </p>
           </li>
           <li class="pillar">
@@ -707,6 +707,7 @@ cd meu-projeto
 │   ├── rules/
 │   │   ├── 10-workflow.md
 │   │   ├── 20-logging.md
+│   │   ├── 30-multi-agent.md
 │   │   └── 90-commits.md
 │   └── skills/
 │       └── README.md
