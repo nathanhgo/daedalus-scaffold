@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121110" />
+    <title>Daedalus Scaffold | Spec-Driven Development para Agentes de IA</title>
+    <meta
+      name="description"
+      content="Estrutura inicial agnostica de linguagem e ferramenta para desenvolvimento orientado a especificacao com Antigravity, Claude Code, Codex e Cursor."
+    />
+    <meta property="og:title" content="Daedalus Scaffold" />
+    <meta
+      property="og:description"
+      content="Especificacao antes do codigo, continuidade entre sessoes e travas reais de seguranca para desenvolvimento com agentes de IA."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("daedalus-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #faf9f6;
+        --surface: #ffffff;
+        --ink: #121110;
+        --muted: #6f6a61;
+        --line: #e8e4da;
+        --gold: #b08d3c;
+        --gold-deep: #7e6224;
+        --gold-soft: #f4eddc;
+        --on-ink: #ffffff;
+        --obsidian: #121110;
+        --obsidian-line: #2c2923;
+        --obsidian-ink: #f3efe6;
+        --obsidian-muted: #bdb5a3;
+        --obsidian-gold: #e3c373;
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0e0d0c;
+          --surface: #181613;
+          --ink: #f3efe6;
+          --muted: #a59d8c;
+          --line: #2c2923;
+          --gold: #c9a650;
+          --gold-deep: #e3c373;
+          --gold-soft: #2a2415;
+          --on-ink: #121110;
+          color-scheme: dark;
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #0e0d0c;
+        --surface: #181613;
+        --ink: #f3efe6;
+        --muted: #a59d8c;
+        --line: #2c2923;
+        --gold: #c9a650;
+        --gold-deep: #e3c373;
+        --gold-soft: #2a2415;
+        --on-ink: #121110;
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.6 "Instrument Sans", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1, h2, h3, p, pre {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 24px 72px;
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font: 700 18px/1 "Cinzel", Georgia, serif;
+        letter-spacing: 0.1em;
+      }
+
+      .brand svg {
+        color: var(--gold);
+        flex: none;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13.5px;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        border-color: var(--gold);
+      }
+
+      .btn.primary {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--on-ink);
+      }
+
+      .btn.primary:hover {
+        border-color: var(--gold);
+      }
+
+      .btn.gold-outline {
+        border-color: var(--gold);
+        background: var(--gold-soft);
+        color: var(--gold-deep);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--gold-soft);
+        color: var(--gold-deep);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hero-title {
+        font: 600 clamp(32px, 5vw, 48px)/1.12 "Cinzel", Georgia, serif;
+        letter-spacing: 0.02em;
+      }
+
+      .hero-lead {
+        font-size: 17px;
+        color: var(--muted);
+        max-width: 54ch;
+      }
+
+      .hero-cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-top: 4px;
+      }
+
+      .obsidian-card {
+        background: var(--obsidian);
+        color: var(--obsidian-ink);
+        border: 1px solid var(--obsidian-line);
+        border-radius: 12px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .obsidian-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--obsidian-gold);
+        font-weight: 600;
+      }
+
+      .cmd-box {
+        background: #0b0a09;
+        border: 1px solid var(--obsidian-line);
+        border-radius: 8px;
+        padding: 14px;
+        font: 400 12.5px/1.6 "JetBrains Mono", ui-monospace, monospace;
+        color: var(--obsidian-ink);
+        overflow-x: auto;
+      }
+
+      .cmd-box .comment {
+        color: var(--obsidian-muted);
+      }
+
+      .copy-btn {
+        background: #1c1a16;
+        border: 1px solid var(--obsidian-line);
+        color: var(--obsidian-gold);
+        border-radius: 6px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .copy-btn:hover {
+        border-color: var(--obsidian-gold);
+      }
+
+      .obsidian-note {
+        font-size: 13px;
+        color: var(--obsidian-muted);
+      }
+
+      .section {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 12px;
+      }
+
+      .section-head h2 {
+        font: 600 22px/1.25 "Cinzel", Georgia, serif;
+      }
+
+      .section-head p {
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      .pillars {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .pillar {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .pillar-num {
+        font: 600 12px/1 "JetBrains Mono", monospace;
+        color: var(--gold-deep);
+        letter-spacing: 0.06em;
+      }
+
+      .pillar h3 {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .pillar p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 20px;
+        align-items: start;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .tree {
+        font: 400 12.5px/1.65 "JetBrains Mono", ui-monospace, monospace;
+        color: var(--ink);
+        overflow-x: auto;
+      }
+
+      .spec-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0;
+      }
+
+      .spec-list li {
+        display: grid;
+        grid-template-columns: 145px minmax(0, 1fr);
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13.5px;
+        align-items: baseline;
+      }
+
+      .spec-list li:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .spec-list code {
+        font: 500 12.5px/1.4 "JetBrains Mono", monospace;
+        color: var(--gold-deep);
+      }
+
+      .spec-list span {
+        color: var(--muted);
+      }
+
+      .modes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .mode-tag {
+        display: inline-flex;
+        align-self: flex-start;
+        font: 500 12px/1 "JetBrains Mono", monospace;
+        padding: 4px 8px;
+        border-radius: 5px;
+        background: var(--gold-soft);
+        color: var(--gold-deep);
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .footer a {
+        color: var(--gold-deep);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .pillars,
+        .split,
+        .modes {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 560px) {
+        .spec-list li {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topbar">
+        <a class="brand" href="https://github.com/nathanhgo/daedalus-scaffold">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.6" />
+            <path d="M7 21V7H15V15H11V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+            <path d="M19 7V21H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+          </svg>
+          <span>DAEDALUS</span>
+        </a>
+
+        <div class="top-actions">
+          <button type="button" class="btn" id="theme-toggle" aria-label="Alternar tema">
+            Alternar tema
+          </button>
+          <a
+            class="btn primary"
+            href="https://github.com/nathanhgo/daedalus-scaffold"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Spec-Driven Development Scaffold</span>
+          <h1 class="hero-title">Especificacao antes do codigo para agentes de IA.</h1>
+          <p class="hero-lead">
+            Daedalus e um template de repositorio agnostico de linguagem e ferramenta. Entrega
+            formularios estruturados em Markdown, continuidade real entre sessoes e travas contra
+            vazamento de segredos para Antigravity, Claude Code, Codex e Cursor.
+          </p>
+          <div class="hero-cta">
+            <a
+              class="btn primary"
+              href="https://github.com/nathanhgo/daedalus-scaffold/generate"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Usar este template
+            </a>
+            <a
+              class="btn gold-outline"
+              href="https://github.com/nathanhgo/daedalus-scaffold"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver repositorio
+            </a>
+          </div>
+        </div>
+
+        <aside class="obsidian-card" aria-label="Inicio rapido">
+          <div class="obsidian-head">
+            <span>Inicio rapido</span>
+            <button type="button" class="copy-btn" id="copy-cmd">Copiar comandos</button>
+          </div>
+          <pre class="cmd-box" id="quickstart-code"><span class="comment"># 1. Crie o repositorio pelo template</span>
+gh repo create meu-projeto \
+  --template nathanhgo/daedalus-scaffold \
+  --private --clone
+cd meu-projeto
+
+<span class="comment"># 2. Inicialize nome, hooks e modo</span>
+./scripts/init-scaffold.sh "Meu Projeto"</pre>
+          <p class="obsidian-note">
+            Adicione <code>--private</code> no passo 2 para manter <code>specs/</code>,
+            <code>AGENTS.md</code> e <code>.agents/</code> fora do Git em repositorios de clientes.
+          </p>
+        </aside>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Por que nao comecar de um repositorio vazio</h2>
+          <p>
+            Quando a IA precisa adivinhar arquitetura, stack e limites a cada nova conversa, voce
+            gasta tokens e acumula retrabalho.
+          </p>
+        </div>
+
+        <ul class="pillars">
+          <li class="pillar">
+            <span class="pillar-num">01 / ESPECIFICACAO</span>
+            <h3>Formularios preenchiveis por humano ou IA</h3>
+            <p>
+              Todos os 12 documentos de <code>specs/</code> seguem formato de formulario com campo de
+              status (<code>rascunho</code>, <code>em preenchimento</code>, <code>confirmado</code>).
+              Preencha offline sem gastar tokens ou peca para o agente entrevistar voce.
+            </p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">02 / PORTABILIDADE</span>
+            <h3>Fonte unica para todo harness</h3>
+            <p>
+              <code>AGENTS.md</code> centraliza a identidade e o mapa de leitura sob demanda;
+              <code>CLAUDE.md</code> aponta para <code>@AGENTS.md</code> em uma linha. Troque entre
+              Antigravity, Claude Code, Codex ou Cursor sem reescrever regras.
+            </p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">03 / CONTINUIDADE</span>
+            <h3>Real vs. Aspiracional e status unico</h3>
+            <p>
+              <code>specs/stack.md</code> separa o que roda hoje do que ainda e plano e do que foi
+              descartado. <code>specs/mvp.md</code> e o unico ledger de progresso, acompanhado por
+              <code>decisions.md</code> e <code>logs.md</code>.
+            </p>
+          </li>
+          <li class="pillar">
+            <span class="pillar-num">04 / SEGURANCA</span>
+            <h3>Duas camadas contra vazamentos</h3>
+            <p>
+              <code>.githooks/pre-commit</code> bloqueia <code>.env</code> e padroes de chaves no
+              staging local antes do commit, enquanto <code>gitleaks</code> no GitHub Actions audita
+              cada push e pull request.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Arquitetura do template</h2>
+          <p>
+            Leitura sob demanda para economizar janela de contexto e regras separadas do codigo da
+            aplicacao.
+          </p>
+        </div>
+
+        <div class="split">
+          <div class="panel">
+            <h3>Estrutura de pastas</h3>
+            <pre class="tree">daedalus-scaffold/
+├── AGENTS.md
+├── CLAUDE.md
+├── .gitignore
+├── .env.example
+├── .githooks/
+│   └── pre-commit
+├── .github/workflows/
+│   └── ci.yml
+├── .agents/
+│   ├── rules/
+│   │   ├── 10-workflow.md
+│   │   ├── 20-logging.md
+│   │   └── 90-commits.md
+│   └── skills/
+│       └── README.md
+├── scripts/
+│   └── init-scaffold.sh
+└── specs/
+    └── 00-kickoff.md + 12 specs</pre>
+          </div>
+
+          <div class="panel">
+            <h3>Documentos em specs/</h3>
+            <ul class="spec-list">
+              <li><code>idea.md</code><span>Problema, proposta, publico, requisitos e fora de escopo.</span></li>
+              <li><code>stack.md</code><span>Real vs. Aspiracional e alternativas descartadas.</span></li>
+              <li><code>mvp.md</code><span>Fases em checkboxes e bloqueios conhecidos.</span></li>
+              <li><code>dev-setup.md</code><span>Comandos reais de boot, testes e troubleshooting.</span></li>
+              <li><code>visual.md</code><span>Tokens de tema e lista anti-padroes de UI generica.</span></li>
+              <li><code>questions.md</code><span>Duvidas abertas com default assumido pela IA.</span></li>
+              <li><code>decisions.md</code><span>ADRs curtos para nao reabrir debates antigos.</span></li>
+              <li><code>tests.md</code><span>Estrategia de testes e comandos que definem pronto.</span></li>
+              <li><code>glossary.md</code><span>Linguagem canonica de entidades e estados.</span></li>
+              <li><code>roadmap.md</code><span>Ideias pos-MVP isoladas do escopo imediato.</span></li>
+              <li><code>deploy.md</code><span>Alvo de producao, variaveis e checklist pos-deploy.</span></li>
+              <li><code>logs.md</code><span>Notas tecnicas append-only com o que o git nao conta.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Dois modos de operacao</h2>
+          <p>Escolha no momento da inicializacao com uma unica flag.</p>
+        </div>
+
+        <div class="modes">
+          <div class="panel">
+            <span class="mode-tag">Padrao (versionado)</span>
+            <h3>Specs compartilhadas no Git</h3>
+            <p class="muted">
+              Ideal para projetos pessoais, open source ou times que colaboram com agentes de IA.
+              <code>specs/</code>, <code>AGENTS.md</code> e <code>.agents/</code> acompanham o
+              repositorio.
+            </p>
+          </div>
+          <div class="panel">
+            <span class="mode-tag">--private (bloco de notas)</span>
+            <h3>Repo final limpo para clientes</h3>
+            <p class="muted">
+              Ideal para freelas e repositorios corporativos. O <code>init-scaffold.sh</code> move
+              <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.agents/</code> e
+              <code>specs/</code> para o <code>.gitignore</code> mantendo hooks e CI ativos.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Daedalus Scaffold, licenca MIT.</span>
+        <a
+          href="https://github.com/nathanhgo/daedalus-scaffold"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github.com/nathanhgo/daedalus-scaffold
+        </a>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("theme-toggle");
+        var root = document.documentElement;
+        btn.addEventListener("click", function () {
+          var current = root.getAttribute("data-theme");
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = current ? current === "dark" : prefersDark;
+          var next = isDark ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("daedalus-theme", next);
+        });
+
+        var copyBtn = document.getElementById("copy-cmd");
+        copyBtn.addEventListener("click", function () {
+          var cmd =
+            'gh repo create meu-projeto --template nathanhgo/daedalus-scaffold --private --clone && cd meu-projeto && ./scripts/init-scaffold.sh "Meu Projeto"';
+          navigator.clipboard.writeText(cmd).then(function () {
+            copyBtn.textContent = "Copiado";
+            setTimeout(function () {
+              copyBtn.textContent = "Copiar comandos";
+            }, 1800);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
