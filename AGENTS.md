@@ -30,11 +30,13 @@ Leia apenas o documento necessário para a tarefa atual. Nunca carregue todos os
 - **Segredos**: nunca commite `.env`, senhas, tokens ou chaves privadas. `.env` é local; `.env.example` é o contrato.
 - **Estado zero em regras**: nunca escreva estado volátil aqui (ex.: "ainda não existem testes"). Estado real mora apenas em `specs/stack.md` e `specs/mvp.md`.
 - **Documentação isolada**: `specs/` não é código de produção; nenhum arquivo do aplicativo pode importar arquivos dessa pasta.
+- **Especificação iterativa (Just-in-Time)**: `specs/` evolui em ondas conforme a necessidade real, nunca em cascata rígida.
 
 ## Regras sob demanda
 
 - Fluxo de trabalho, TDD e verificação guiada por fase: `.agents/rules/10-workflow.md`
 - Continuidade entre sessões (`mvp.md`, `logs.md`, `decisions.md`): `.agents/rules/20-logging.md`
+- Execução multi-agente em paralelo (worktrees, ownership e merge de estado): `.agents/rules/30-multi-agent.md`
 - Padrão de commits e travas de segurança: `.agents/rules/90-commits.md`
 
 ## Continuidade entre sessões

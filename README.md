@@ -10,7 +10,8 @@ Página do projeto: https://nathanhgo.github.io/daedalus-scaffold/
 - **Menos gasto de tokens e menos retrabalho**: o agente consulta apenas o documento exigido para a tarefa atual, seguindo a tabela de gatilhos de `AGENTS.md`.
 - **Fim da alucinação de stack**: `specs/stack.md` separa o que está implementado hoje (`Real`), o que está planejado (`Aspiracional`) e o que foi explicitamente descartado.
 - **Continuidade real entre sessões e ferramentas**: `specs/mvp.md` funciona como único ledger de status, enquanto `specs/decisions.md` e `specs/logs.md` preservam decisões e armadilhas quando você troca de chat ou de agente.
-- **Agnóstico de IA**: `AGENTS.md` e `.agents/` atendem o padrão aberto; `CLAUDE.md` aponta para `@AGENTS.md` em uma linha para compatibilidade nativa com Claude Code.
+- **Agnóstico de IA e pronto para multi-agente**: `AGENTS.md` e `.agents/` atendem o padrão aberto; `CLAUDE.md` aponta para `@AGENTS.md` em uma linha para compatibilidade nativa com Claude Code. Inclui regra dedicada (`.agents/rules/30-multi-agent.md`) para execução paralela em `git worktree` com escrita centralizada de estado, evitando conflitos de merge.
+- **Iterativo (Just-in-Time), não cascata**: você não preenche 12 documentos antes de codar. Na Onda 1 fecha apenas o essencial (`idea.md`, `stack.md` e Fase 0 + Fase 1 em fatia vertical no `mvp.md`); o restante evolui sob demanda por fase, com espaço explícito para spikes descartáveis.
 - **Tasks do editor prontas na Fase 0**: `.vscode/tasks.json` é preenchido desde a fundação com os comandos para subir backend, frontend, banco de dados, rodar testes, lint e migrações.
 - **Travas de segurança e qualidade prontas**: `.gitignore` multi-stack, `.githooks/pre-commit` bloqueando `.env` e padrões de chaves antes do commit, e workflow de CI em `.github/workflows/ci.yml` com `gitleaks` CLI gratuito (funciona em contas pessoais e organizações).
 - **Dois modos de uso**: versionar `specs/` e regras de agente junto com o projeto (padrão) ou isolar tudo no `.gitignore` para repositórios de clientes e equipes (`--private`).
@@ -46,6 +47,7 @@ daedalus-scaffold/
 │   ├── rules/
 │   │   ├── 10-workflow.md           # TDD, Fase 0 e verificação guiada no navegador
 │   │   ├── 20-logging.md            # atualização de mvp.md, logs.md e decisions.md
+│   │   ├── 30-multi-agent.md        # execução paralela (worktrees e escrita centralizada)
 │   │   └── 90-commits.md            # Conventional Commits e higiene de staging
 │   └── skills/
 │       └── README.md                # começa vazio de propósito
