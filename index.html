@@ -7,12 +7,12 @@
     <title>Daedalus Scaffold | Spec-Driven Development para Agentes de IA</title>
     <meta
       name="description"
-      content="Estrutura inicial agnostica de linguagem e ferramenta para desenvolvimento orientado a especificacao com Antigravity, Claude Code, Codex e Cursor."
+      content="Estrutura inicial agnóstica de linguagem e ferramenta para desenvolvimento orientado a especificação com Antigravity, Claude Code, Codex e Cursor."
     />
     <meta property="og:title" content="Daedalus Scaffold" />
     <meta
       property="og:description"
-      content="Especificacao antes do codigo, continuidade entre sessoes e travas reais de seguranca para desenvolvimento com agentes de IA."
+      content="Especificação antes do código, continuidade entre sessões e travas reais de segurança para desenvolvimento com agentes de IA."
     />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,6 +78,10 @@
 
       * {
         box-sizing: border-box;
+      }
+
+      [hidden] {
+        display: none !important;
       }
 
       body {
@@ -338,6 +342,68 @@
         font-size: 14px;
       }
 
+      .bench-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .bench-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .bench-card.highlight {
+        background: var(--obsidian);
+        border-color: var(--obsidian-line);
+        color: var(--obsidian-ink);
+      }
+
+      .bench-label {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .bench-card.highlight .bench-label {
+        color: var(--obsidian-muted);
+      }
+
+      .bench-value {
+        font: 700 26px/1.15 "JetBrains Mono", ui-monospace, monospace;
+        color: var(--gold-deep);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .bench-card.highlight .bench-value {
+        color: var(--obsidian-gold);
+      }
+
+      .bench-detail {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .bench-card.highlight .bench-detail {
+        color: var(--obsidian-muted);
+      }
+
+      .bench-note {
+        background: var(--gold-soft);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px 16px;
+        font-size: 13.5px;
+        color: var(--ink);
+      }
+
       .split {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -409,6 +475,10 @@
         color: var(--gold-deep);
       }
 
+      .muted {
+        color: var(--muted);
+      }
+
       .footer {
         border-top: 1px solid var(--line);
         padding-top: 22px;
@@ -429,6 +499,7 @@
       @media (max-width: 860px) {
         .hero,
         .pillars,
+        .bench-grid,
         .split,
         .modes {
           grid-template-columns: minmax(0, 1fr);
@@ -473,11 +544,12 @@
       <section class="hero">
         <div class="hero-copy">
           <span class="eyebrow">Spec-Driven Development Scaffold</span>
-          <h1 class="hero-title">Especificacao antes do codigo para agentes de IA.</h1>
+          <h1 class="hero-title">Especificação antes do código para agentes de IA.</h1>
           <p class="hero-lead">
-            Daedalus e um template de repositorio agnostico de linguagem e ferramenta. Entrega
-            formularios estruturados em Markdown, continuidade real entre sessoes e travas contra
-            vazamento de segredos para Antigravity, Claude Code, Codex e Cursor.
+            Daedalus é um template de repositório agnóstico de linguagem e ferramenta. Entrega
+            formulários estruturados em Markdown, tasks de editor prontas na Fase 0, continuidade
+            entre sessões e travas contra vazamento de segredos para Antigravity, Claude Code, Codex
+            e Cursor.
           </p>
           <div class="hero-cta">
             <a
@@ -494,17 +566,17 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Ver repositorio
+              Ver repositório
             </a>
           </div>
         </div>
 
-        <aside class="obsidian-card" aria-label="Inicio rapido">
+        <aside class="obsidian-card" aria-label="Início rápido">
           <div class="obsidian-head">
-            <span>Inicio rapido</span>
+            <span>Início rápido</span>
             <button type="button" class="copy-btn" id="copy-cmd">Copiar comandos</button>
           </div>
-          <pre class="cmd-box" id="quickstart-code"><span class="comment"># 1. Crie o repositorio pelo template</span>
+          <pre class="cmd-box" id="quickstart-code"><span class="comment"># 1. Crie o repositório pelo template</span>
 gh repo create meu-projeto \
   --template nathanhgo/daedalus-scaffold \
   --private --clone
@@ -514,33 +586,33 @@ cd meu-projeto
 ./scripts/init-scaffold.sh "Meu Projeto"</pre>
           <p class="obsidian-note">
             Adicione <code>--private</code> no passo 2 para manter <code>specs/</code>,
-            <code>AGENTS.md</code> e <code>.agents/</code> fora do Git em repositorios de clientes.
+            <code>AGENTS.md</code> e <code>.agents/</code> fora do Git em repositórios de clientes.
           </p>
         </aside>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <h2>Por que nao comecar de um repositorio vazio</h2>
+          <h2>Por que não começar de um repositório vazio</h2>
           <p>
-            Quando a IA precisa adivinhar arquitetura, stack e limites a cada nova conversa, voce
+            Quando a IA precisa adivinhar arquitetura, stack e limites a cada nova conversa, você
             gasta tokens e acumula retrabalho.
           </p>
         </div>
 
         <ul class="pillars">
           <li class="pillar">
-            <span class="pillar-num">01 / ESPECIFICACAO</span>
-            <h3>Formularios preenchiveis por humano ou IA</h3>
+            <span class="pillar-num">01 / ESPECIFICAÇÃO</span>
+            <h3>Formulários preenchíveis por humano ou IA</h3>
             <p>
-              Todos os 12 documentos de <code>specs/</code> seguem formato de formulario com campo de
+              Todos os 12 documentos de <code>specs/</code> seguem formato de formulário com campo de
               status (<code>rascunho</code>, <code>em preenchimento</code>, <code>confirmado</code>).
-              Preencha offline sem gastar tokens ou peca para o agente entrevistar voce.
+              Preencha offline sem gastar tokens ou peça para o agente entrevistar você.
             </p>
           </li>
           <li class="pillar">
             <span class="pillar-num">02 / PORTABILIDADE</span>
-            <h3>Fonte unica para todo harness</h3>
+            <h3>Fonte única para todo harness</h3>
             <p>
               <code>AGENTS.md</code> centraliza a identidade e o mapa de leitura sob demanda;
               <code>CLAUDE.md</code> aponta para <code>@AGENTS.md</code> em uma linha. Troque entre
@@ -548,21 +620,21 @@ cd meu-projeto
             </p>
           </li>
           <li class="pillar">
-            <span class="pillar-num">03 / CONTINUIDADE</span>
-            <h3>Real vs. Aspiracional e status unico</h3>
+            <span class="pillar-num">03 / CONTINUIDADE E TASKS</span>
+            <h3>Real vs. Aspiracional e tasks no editor</h3>
             <p>
-              <code>specs/stack.md</code> separa o que roda hoje do que ainda e plano e do que foi
-              descartado. <code>specs/mvp.md</code> e o unico ledger de progresso, acompanhado por
-              <code>decisions.md</code> e <code>logs.md</code>.
+              <code>specs/stack.md</code> separa o que roda hoje do que ainda é plano e do que foi
+              descartado. Na Fase 0, <code>.vscode/tasks.json</code> recebe os comandos reais de
+              servidor, frontend, banco, testes e migrações.
             </p>
           </li>
           <li class="pillar">
-            <span class="pillar-num">04 / SEGURANCA</span>
-            <h3>Duas camadas contra vazamentos</h3>
+            <span class="pillar-num">04 / SEGURANÇA</span>
+            <h3>Duas camadas gratuitas contra vazamentos</h3>
             <p>
-              <code>.githooks/pre-commit</code> bloqueia <code>.env</code> e padroes de chaves no
-              staging local antes do commit, enquanto <code>gitleaks</code> no GitHub Actions audita
-              cada push e pull request.
+              <code>.githooks/pre-commit</code> bloqueia <code>.env</code> e padrões de chaves no
+              staging local antes do commit, enquanto o binário CLI gratuito do <code>gitleaks</code>
+              no GitHub Actions audita contas pessoais e organizações.
             </p>
           </li>
         </ul>
@@ -570,10 +642,50 @@ cd meu-projeto
 
       <section class="section">
         <div class="section-head">
+          <h2>Teste A/B real (mesmo prompt, mesmo modelo)</h2>
+          <p>
+            Comparação controlada construindo o app RachaConta (divisor de despesas em centavos,
+            backup JSON e tema claro/escuro) do zero: repositório vazio vs Daedalus Scaffold.
+          </p>
+        </div>
+
+        <div class="bench-grid">
+          <div class="bench-card highlight">
+            <span class="bench-label">Testes automatizados</span>
+            <strong class="bench-value">20 vs 6</strong>
+            <span class="bench-detail">8 arquivos com Daedalus (3,3x mais cobertura + linter ativo) contra 1 arquivo sem scaffold.</span>
+          </div>
+          <div class="bench-card">
+            <span class="bench-label">Cores e sombras fora de tokens</span>
+            <strong class="bench-value">0 vs 13</strong>
+            <span class="bench-detail">0 hexes soltos e 0 box-shadow com Daedalus vs 6 cores hardcoded e 7 sombras sem scaffold.</span>
+          </div>
+          <div class="bench-card">
+            <span class="bench-label">Tamanho do app.js</span>
+            <strong class="bench-value">273 vs 784</strong>
+            <span class="bench-detail">Linhas em src/app.js com 5 módulos de domínio separados vs monólito de UI/estado.</span>
+          </div>
+          <div class="bench-card">
+            <span class="bench-label">Tempo inicial (trade-off)</span>
+            <strong class="bench-value">~2,5x</strong>
+            <span class="bench-detail">~5m49s com Daedalus (specs + Fase 0 + TDD) contra ~2m22s sem scaffold.</span>
+          </div>
+        </div>
+
+        <p class="bench-note">
+          <strong>Aprendizado incorporado ao template:</strong> testes unitários não detectam conflitos
+          visuais de CSS como <code>[hidden]</code> sobrescrito por <code>display: flex</code>, por
+          isso a regra <code>10-workflow.md</code> e <code>specs/visual.md</code> agora exigem
+          inspeção visual no navegador ao fim de cada fase e acentuação PT-BR revisada.
+        </p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
           <h2>Arquitetura do template</h2>
           <p>
-            Leitura sob demanda para economizar janela de contexto e regras separadas do codigo da
-            aplicacao.
+            Leitura sob demanda para economizar janela de contexto e regras separadas do código da
+            aplicação.
           </p>
         </div>
 
@@ -585,6 +697,8 @@ cd meu-projeto
 ├── CLAUDE.md
 ├── .gitignore
 ├── .env.example
+├── .vscode/
+│   └── tasks.json
 ├── .githooks/
 │   └── pre-commit
 ├── .github/workflows/
@@ -605,18 +719,18 @@ cd meu-projeto
           <div class="panel">
             <h3>Documentos em specs/</h3>
             <ul class="spec-list">
-              <li><code>idea.md</code><span>Problema, proposta, publico, requisitos e fora de escopo.</span></li>
+              <li><code>idea.md</code><span>Problema, proposta, público, requisitos e fora de escopo.</span></li>
               <li><code>stack.md</code><span>Real vs. Aspiracional e alternativas descartadas.</span></li>
               <li><code>mvp.md</code><span>Fases em checkboxes e bloqueios conhecidos.</span></li>
-              <li><code>dev-setup.md</code><span>Comandos reais de boot, testes e troubleshooting.</span></li>
-              <li><code>visual.md</code><span>Tokens de tema e lista anti-padroes de UI generica.</span></li>
-              <li><code>questions.md</code><span>Duvidas abertas com default assumido pela IA.</span></li>
-              <li><code>decisions.md</code><span>ADRs curtos para nao reabrir debates antigos.</span></li>
-              <li><code>tests.md</code><span>Estrategia de testes e comandos que definem pronto.</span></li>
-              <li><code>glossary.md</code><span>Linguagem canonica de entidades e estados.</span></li>
-              <li><code>roadmap.md</code><span>Ideias pos-MVP isoladas do escopo imediato.</span></li>
-              <li><code>deploy.md</code><span>Alvo de producao, variaveis e checklist pos-deploy.</span></li>
-              <li><code>logs.md</code><span>Notas tecnicas append-only com o que o git nao conta.</span></li>
+              <li><code>dev-setup.md</code><span>Comandos reais, tasks do editor e troubleshooting.</span></li>
+              <li><code>visual.md</code><span>Tokens de tema e lista anti-padrões de UI genérica.</span></li>
+              <li><code>questions.md</code><span>Dúvidas abertas com default assumido pela IA.</span></li>
+              <li><code>decisions.md</code><span>ADRs curtos para não reabrir debates antigos.</span></li>
+              <li><code>tests.md</code><span>Estratégia de testes e comandos que definem pronto.</span></li>
+              <li><code>glossary.md</code><span>Linguagem canônica de entidades e estados.</span></li>
+              <li><code>roadmap.md</code><span>Ideias pós-MVP isoladas do escopo imediato.</span></li>
+              <li><code>deploy.md</code><span>Alvo de produção, variáveis e checklist pós-deploy.</span></li>
+              <li><code>logs.md</code><span>Notas técnicas append-only com o que o git não conta.</span></li>
             </ul>
           </div>
         </div>
@@ -624,25 +738,25 @@ cd meu-projeto
 
       <section class="section">
         <div class="section-head">
-          <h2>Dois modos de operacao</h2>
-          <p>Escolha no momento da inicializacao com uma unica flag.</p>
+          <h2>Dois modos de operação</h2>
+          <p>Escolha no momento da inicialização com uma única flag.</p>
         </div>
 
         <div class="modes">
           <div class="panel">
-            <span class="mode-tag">Padrao (versionado)</span>
+            <span class="mode-tag">Padrão (versionado)</span>
             <h3>Specs compartilhadas no Git</h3>
             <p class="muted">
               Ideal para projetos pessoais, open source ou times que colaboram com agentes de IA.
               <code>specs/</code>, <code>AGENTS.md</code> e <code>.agents/</code> acompanham o
-              repositorio.
+              repositório.
             </p>
           </div>
           <div class="panel">
             <span class="mode-tag">--private (bloco de notas)</span>
             <h3>Repo final limpo para clientes</h3>
             <p class="muted">
-              Ideal para freelas e repositorios corporativos. O <code>init-scaffold.sh</code> move
+              Ideal para freelas e repositórios corporativos. O <code>init-scaffold.sh</code> move
               <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.agents/</code> e
               <code>specs/</code> para o <code>.gitignore</code> mantendo hooks e CI ativos.
             </p>
@@ -651,7 +765,7 @@ cd meu-projeto
       </section>
 
       <footer class="footer">
-        <span>Daedalus Scaffold, licenca MIT.</span>
+        <span>Daedalus Scaffold, licença MIT.</span>
         <a
           href="https://github.com/nathanhgo/daedalus-scaffold"
           target="_blank"
