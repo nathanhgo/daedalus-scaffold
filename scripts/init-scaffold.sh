@@ -19,7 +19,7 @@ for arg in "$@"; do
     --private) PRIVATE_MODE=1 ;;
     --keep-readme) KEEP_README=1 ;;
     *)
-      echo "Opcao desconhecida: $arg"
+      echo "Opção desconhecida: $arg"
       echo "Uso: $0 \"<Nome do Projeto>\" [--private] [--keep-readme]"
       exit 1
       ;;
@@ -51,7 +51,7 @@ if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   chmod +x .githooks/pre-commit 2>/dev/null || true
   echo "Hook local ativado: git config core.hooksPath .githooks"
 else
-  echo "Aviso: diretorio nao e um repositorio Git. Rode 'git init && git config core.hooksPath .githooks' quando inicializar o Git."
+  echo "Aviso: diretório não é um repositório Git. Rode 'git init && git config core.hooksPath .githooks' quando inicializar o Git."
 fi
 
 if [ "$PRIVATE_MODE" -eq 1 ]; then
@@ -69,20 +69,20 @@ EOF
 
   if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     git rm -r --cached --ignore-unmatch AGENTS.md CLAUDE.md .agents specs >/dev/null 2>&1 || true
-    echo "Modo privado: arquivos de IA removidos do indice do Git (mantidos localmente)."
+    echo "Modo privado: arquivos de IA removidos do índice do Git (mantidos localmente)."
   fi
 else
-  echo "Modo padrao: specs/, AGENTS.md, CLAUDE.md e .agents/ permanecem versionados no Git."
+  echo "Modo padrão: specs/, AGENTS.md, CLAUDE.md e .agents/ permanecem versionados no Git."
 fi
 
 if [ "$KEEP_README" -eq 0 ] && [ -f "PROJECT_README.template.md" ]; then
   mv PROJECT_README.template.md README.md
-  echo "README.md substituido pelo modelo limpo do projeto."
+  echo "README.md substituído pelo modelo limpo do projeto."
 fi
 
 echo ""
 echo "Daedalus inicializado para: $PROJECT_NAME"
-echo "Proximos passos:"
-echo "  1. Preencha specs/idea.md (ou abra specs/00-kickoff.md e peca ao agente para conduzir a entrevista)."
+echo "Próximos passos:"
+echo "  1. Preencha specs/idea.md (ou abra specs/00-kickoff.md e peça ao agente para conduzir a entrevista)."
 echo "  2. Revise e confirme specs/stack.md e specs/visual.md antes de codar."
-echo "  3. Comece pela Fase 0 em specs/mvp.md."
+echo "  3. Comece pela Fase 0 em specs/mvp.md (incluindo .vscode/tasks.json)."

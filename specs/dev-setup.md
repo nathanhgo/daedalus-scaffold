@@ -1,33 +1,44 @@
 # Setup de Desenvolvimento: <Projeto>
 
-Status: rascunho <!-- opcoes: rascunho | em preenchimento | confirmado -->
+Status: rascunho <!-- opções: rascunho | em preenchimento | confirmado -->
 
-> Comandos exatos que funcionam nesta maquina e no ambiente de dev. Atualize assim que a Fase 0 subir.
+> Comandos exatos que funcionam nesta máquina e no ambiente de dev. Atualize assim que a Fase 0 subir e mantenha espelhado em `.vscode/tasks.json`.
 
-## 1. Pre-requisitos
+## 1. Pré-requisitos
 
-- Runtime / versoes necessarias:
-- Servicos locais necessarios (banco, Redis, Docker, etc.):
+- Runtime / versões necessárias:
+- Serviços locais necessários (banco, Redis, Docker, etc.):
 
-## 2. Primeira instalacao
+## 2. Primeira instalação
 
 ```bash
 cp .env.example .env
 git config core.hooksPath .githooks
-# comando de instalacao de dependencias
+# comando de instalação de dependências
 ```
 
 ## 3. Comandos do dia a dia
 
-| Acao | Comando | Observacoes |
+| Ação | Comando | Observações |
 |---|---|---|
-| Subir em desenvolvimento | `<comando>` | Porta padrao: `<porta>` |
+| Subir servidor / backend | `<comando>` | Porta padrão: `<porta>` |
+| Subir frontend (se separado) | `<comando>` | Porta padrão: `<porta>` |
+| Subir banco / serviços locais | `<comando>` | Ex.: `docker compose up -d` |
+| Rodar migrações (migrate) | `<comando>` | |
 | Rodar todos os testes | `<comando>` | |
 | Rodar lint / format | `<comando>` | |
 | Rodar typecheck / build | `<comando>` | |
 
-## 4. Troubleshooting conhecido
+## 4. Tasks do editor (`.vscode/tasks.json`)
+
+Na Fase 0, configure e mantenha atualizadas em `.vscode/tasks.json` tasks nomeadas para:
+
+- Subir ambiente completo ou serviços separados (backend, frontend, banco de dados)
+- Executar suíte de testes e linter
+- Rodar migrações/seeds de banco de dados (quando houver persistência)
+
+## 5. Troubleshooting conhecido
 
 Problemas recorrentes de ambiente local e como resolver:
 
-- Problema: `<sintoma>` | Causa/solucao: `<correcao>`
+- Problema: `<sintoma>` | Causa/solução: `<correção>`

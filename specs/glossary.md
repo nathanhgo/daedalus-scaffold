@@ -1,16 +1,16 @@
-# Glossario do Dominio: <Projeto>
+# Glossário do Domínio: <Projeto>
 
-Status: rascunho <!-- opcoes: rascunho | em preenchimento | confirmado -->
+Status: rascunho <!-- opções: rascunho | em preenchimento | confirmado -->
 
-> Define os nomes oficiais de entidades, estados e acoes do dominio.
-> Evita que a sessao 12 invente um sinonimo no codigo ou na UI que contradiga a sessao 2.
+> Define os nomes oficiais de entidades, estados e ações do domínio.
+> Evita que a sessão 12 invente um sinônimo no código ou na UI que contradiga a sessão 2.
 
-## Termos canonicos
+## Termos canônicos
 
-| Termo na UI (PT-BR) | Identificador no codigo (EN) | Significado exato | Nao confundir com |
+| Termo na UI (PT-BR) | Identificador no código (EN) | Significado exato | Não confundir com |
 |---|---|---|---|
-| `<Ex.: Quadro>` | `<Board>` | `<Definicao objetiva>` | `<Ex.: Workspace / Painel>` |
-| `<Ex.: Cartao>` | `<Card>` | `<Definicao objetiva>` | `<Ex.: Task / Item>` |
+| `<Ex.: Quadro>` | `<Board>` | `<Definição objetiva>` | `<Ex.: Workspace / Painel>` |
+| `<Ex.: Cartão>` | `<Card>` | `<Definição objetiva>` | `<Ex.: Task / Item>` |
 
 ## Estados e ciclos de vida oficiais
 

@@ -2,9 +2,9 @@
 
 <Resumo curto do que o projeto faz e qual problema resolve.>
 
-## Para quem e
+## Para quem é
 
-- <Perfil principal de usuario e contexto de uso.>
+- <Perfil principal de usuário e contexto de uso.>
 
 ## Funcionalidades principais
 
@@ -13,20 +13,20 @@
 
 ## Tecnologias
 
-- <Preencher apos definir `specs/stack.md`>
+- <Preencher após definir `specs/stack.md`>
 
 ## Como rodar localmente
 
-### Pre-requisitos
+### Pré-requisitos
 
-- <Dependencias de runtime/sistema>
+- <Dependências de runtime/sistema>
 
 ### Passos
 
 ```bash
 cp .env.example .env
-# <comando de instalacao>
-# <comando de execucao>
+# <comando de instalação>
+# <comando de execução>
 ```
 
 ### Testes

@@ -1,62 +1,75 @@
 # Daedalus Scaffold
 
-Estrutura inicial (scaffold) agnostica de linguagem e ferramenta para desenvolvimento orientado a especificacao (Spec-Driven Development) com agentes de IA. Projetada para funcionar nativamente no Antigravity, Claude Code, Codex, Cursor e OpenCode sem depender de servicos externos.
+Estrutura inicial (scaffold) agnóstica de linguagem e ferramenta para desenvolvimento orientado a especificação (Spec-Driven Development) com agentes de IA. Projetada para funcionar nativamente no Antigravity, Claude Code, Codex, Cursor e OpenCode sem depender de serviços externos.
 
-Pagina do projeto: https://nathanhgo.github.io/daedalus-scaffold/
+Página do projeto: https://nathanhgo.github.io/daedalus-scaffold/
 
-## Por que usar em vez de um repositorio vazio
+## Por que usar em vez de um repositório vazio
 
-- **Especificacao antes do codigo**: 12 documentos em `specs/` no formato de formulario Markdown estruturado (com status `rascunho`, `em preenchimento` e `confirmado`), preenchiveis manualmente offline ou via entrevista com o agente.
+- **Especificação antes do código**: 12 documentos em `specs/` no formato de formulário Markdown estruturado (com status `rascunho`, `em preenchimento` e `confirmado`), preenchíveis manualmente offline ou via entrevista com o agente.
 - **Menos gasto de tokens e menos retrabalho**: o agente consulta apenas o documento exigido para a tarefa atual, seguindo a tabela de gatilhos de `AGENTS.md`.
-- **Fim da alucinacao de stack**: `specs/stack.md` separa o que esta implementado hoje (`Real`), o que esta planejado (`Aspiracional`) e o que foi explicitamente descartado.
-- **Continuidade real entre sessoes e ferramentas**: `specs/mvp.md` funciona como unico ledger de status, enquanto `specs/decisions.md` e `specs/logs.md` preservam decisoes e armadilhas quando voce troca de chat ou de agente.
-- **Agnostico de IA**: `AGENTS.md` e `.agents/` atendem o padrao aberto; `CLAUDE.md` aponta para `@AGENTS.md` em uma linha para compatibilidade nativa com Claude Code.
-- **Travas de seguranca e qualidade prontas**: `.gitignore` multi-stack, `.githooks/pre-commit` bloqueando `.env` e padroes de chaves antes do commit, e workflow de CI em `.github/workflows/ci.yml` com `gitleaks`.
-- **Dois modos de uso**: versionar `specs/` e regras de agente junto com o projeto (padrao) ou isolar tudo no `.gitignore` para repositorios de clientes e equipes (`--private`).
+- **Fim da alucinação de stack**: `specs/stack.md` separa o que está implementado hoje (`Real`), o que está planejado (`Aspiracional`) e o que foi explicitamente descartado.
+- **Continuidade real entre sessões e ferramentas**: `specs/mvp.md` funciona como único ledger de status, enquanto `specs/decisions.md` e `specs/logs.md` preservam decisões e armadilhas quando você troca de chat ou de agente.
+- **Agnóstico de IA**: `AGENTS.md` e `.agents/` atendem o padrão aberto; `CLAUDE.md` aponta para `@AGENTS.md` em uma linha para compatibilidade nativa com Claude Code.
+- **Tasks do editor prontas na Fase 0**: `.vscode/tasks.json` é preenchido desde a fundação com os comandos para subir backend, frontend, banco de dados, rodar testes, lint e migrações.
+- **Travas de segurança e qualidade prontas**: `.gitignore` multi-stack, `.githooks/pre-commit` bloqueando `.env` e padrões de chaves antes do commit, e workflow de CI em `.github/workflows/ci.yml` com `gitleaks` CLI gratuito (funciona em contas pessoais e organizações).
+- **Dois modos de uso**: versionar `specs/` e regras de agente junto com o projeto (padrão) ou isolar tudo no `.gitignore` para repositórios de clientes e equipes (`--private`).
 
-## Estrutura do repositorio
+## Benchmark real (teste A/B: RachaConta)
+
+Em um experimento controlado com o mesmo modelo e o mesmo prompt funcional (construir um divisor de despesas completo em HTML, CSS e JS puros com cálculo em centavos, backup JSON e tema claro/escuro):
+
+- **Testes automatizados**: `20` testes em `8` arquivos (`npm test` + `npm run lint`) com Daedalus vs `6` testes em `1` arquivo sem scaffold (`3,3x` mais cobertura).
+- **Disciplina visual**: `0` cores hexadecimais hardcoded fora de `tokens.css` e `0` `box-shadow` decorativas com Daedalus vs `6` cores soltas e `7` `box-shadow` sem scaffold.
+- **Modularização**: `src/app.js` enxuto (`273` linhas) + `5` módulos de domínio isolados vs `src/app.js` monolítico de `784` linhas sem scaffold.
+- **Governança e segurança**: pre-commit hook ativo, CI configurado, `3` ADRs em `specs/decisions.md` e `specs/logs.md` preenchido vs nenhum hook, nenhum CI e nenhum histórico arquitetural sem scaffold.
+- **Trade-off honesto**: a construção inicial com Daedalus levou `~5m49s` contra `~2m22s` sem scaffold (`~2,5x` mais tempo na primeira entrega devido às fases de especificação, Fase 0 e TDD), e testes unitários não substituem a inspeção visual no navegador (agora reforçada na verificação guiada de `.agents/rules/10-workflow.md`).
+
+## Estrutura do repositório
 
 ```text
 daedalus-scaffold/
-├── AGENTS.md                        # fonte unica always-on: identidade + mapa dos 12 docs
+├── AGENTS.md                        # fonte única always-on: identidade + mapa dos 12 docs
 ├── CLAUDE.md                        # 1 linha (@AGENTS.md) para Claude Code
-├── README.md                        # guia do scaffold (substituido no init)
+├── README.md                        # guia do scaffold (substituído no init)
 ├── PROJECT_README.template.md       # modelo limpo de README para o seu produto
 ├── .gitignore                       # multi-stack (secrets, JS/TS, Python, Go/Rust, DBs)
-├── .env.example                     # contrato de variaveis de ambiente
+├── .env.example                     # contrato de variáveis de ambiente
+├── .vscode/
+│   └── tasks.json                   # skeleton de tasks (servidor, frontend, banco, testes, migrate)
 ├── .githooks/
 │   └── pre-commit                   # trava local contra .env e chaves privadas
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                   # gitleaks ativo + placeholders de testes e lint
+│       └── ci.yml                   # gitleaks CLI gratuito + placeholders de testes e lint
 ├── .agents/
 │   ├── rules/
-│   │   ├── 10-workflow.md           # TDD, Fase 0 e verificacao guiada por fase
-│   │   ├── 20-logging.md            # atualizacao de mvp.md, logs.md e decisions.md
+│   │   ├── 10-workflow.md           # TDD, Fase 0 e verificação guiada no navegador
+│   │   ├── 20-logging.md            # atualização de mvp.md, logs.md e decisions.md
 │   │   └── 90-commits.md            # Conventional Commits e higiene de staging
 │   └── skills/
-│       └── README.md                # comeca vazio de proposito
+│       └── README.md                # começa vazio de propósito
 ├── scripts/
 │   └── init-scaffold.sh             # inicializa nome do projeto, hooks e modo (--private)
 └── specs/
     ├── 00-kickoff.md                # ordem de preenchimento e prompt inicial
-    ├── idea.md                      # problema, proposta, publico, escopo e fora de escopo
+    ├── idea.md                      # problema, proposta, público, escopo e fora de escopo
     ├── stack.md                     # Real vs. Aspiracional + explicitamente descartadas
-    ├── mvp.md                       # unico status ledger ([ ] / [~] / [x]) + bloqueios
-    ├── dev-setup.md                 # comandos locais, portas, env e troubleshooting
-    ├── visual.md                    # anti-padroes anti-IA + paleta, tipografia, tom
-    ├── questions.md                 # duvidas abertas com default assumido
-    ├── decisions.md                 # ADR-lite: data, decisao, por que, o que descarta
-    ├── tests.md                     # estrategia de testes e comando de "pronto"
-    ├── glossary.md                  # linguagem de dominio compartilhada
-    ├── roadmap.md                   # ideias pos-MVP sem poluir idea.md
-    ├── deploy.md                    # setup de producao e variaveis obrigatorias
-    └── logs.md                      # append-only para maquinas: gotchas e becos sem saida
+    ├── mvp.md                       # único status ledger ([ ] / [~] / [x]) + bloqueios
+    ├── dev-setup.md                 # comandos locais, .vscode/tasks.json e troubleshooting
+    ├── visual.md                    # anti-padrões anti-IA + paleta, tipografia, tom
+    ├── questions.md                 # dúvidas abertas com default assumido
+    ├── decisions.md                 # ADR-lite: data, decisão, porquê, o que descarta
+    ├── tests.md                     # estratégia de testes e comando de "pronto"
+    ├── glossary.md                  # linguagem de domínio compartilhada
+    ├── roadmap.md                   # ideias pós-MVP sem poluir idea.md
+    ├── deploy.md                    # setup de produção e variáveis obrigatórias
+    └── logs.md                      # append-only para máquinas: gotchas e becos sem saída
 ```
 
-## Como comecar (2 minutos)
+## Como começar (2 minutos)
 
-1. Crie um repositorio novo clicando em **Use this template** no GitHub ou via CLI:
+1. Crie um repositório novo clicando em **Use this template** no GitHub ou via CLI:
 
 ```bash
 gh repo create meu-projeto --template nathanhgo/daedalus-scaffold --private --clone
@@ -69,14 +82,14 @@ cd meu-projeto
 ./scripts/init-scaffold.sh "Meu Projeto"
 ```
 
-Se for um repositorio de cliente ou equipe onde voce nao quer versionar `AGENTS.md`, `CLAUDE.md`, `.agents/` e `specs/`, use a flag `--private`:
+Se for um repositório de cliente ou equipe onde você não quer versionar `AGENTS.md`, `CLAUDE.md`, `.agents/` e `specs/`, use a flag `--private`:
 
 ```bash
 ./scripts/init-scaffold.sh "Meu Projeto" --private
 ```
 
-3. Preencha `specs/idea.md` (manualmente no estilo formulario ou peca ao seu agente para ler `specs/00-kickoff.md` e conduzir a entrevista inicial).
+3. Preencha `specs/idea.md` (manualmente no estilo formulário ou peça ao seu agente para ler `specs/00-kickoff.md` e conduzir a entrevista inicial).
 
-## Licenca
+## Licença
 
 MIT

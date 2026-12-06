@@ -1,22 +1,22 @@
 # Perguntas Abertas: <Projeto>
 
-Status: rascunho <!-- opcoes: rascunho | em preenchimento | confirmado -->
+Status: rascunho <!-- opções: rascunho | em preenchimento | confirmado -->
 
 > Documento rotativo de alinhamento.
-> A IA escreve as duvidas com o **default assumido** (para nao travar o trabalho se ninguem responder na hora).
-> O humano responde abaixo de cada item. Assim que uma pergunta vira decisao definitiva, ela e movida para `specs/decisions.md` (ou `idea.md` / `stack.md` / `mvp.md`) e esta lista volta a ficar curta.
+> A IA escreve as dúvidas com o **default assumido** (para não travar o trabalho se ninguém responder na hora).
+> O humano responde abaixo de cada item. Assim que uma pergunta vira decisão definitiva, ela é movida para `specs/decisions.md` (ou `idea.md` / `stack.md` / `mvp.md`) e esta lista volta a ficar curta.
 
 ## Pendentes de resposta
 
-### P01: <Titulo curto da duvida>
+### P01: <Título curto da dúvida>
 
 - **Contexto**: <por que isso importa agora>
-- **Default assumido pela IA**: <o que sera feito se voce nao alterar>
-- **Opcoes**:
-  - [ ] Opcao A (recomendada)
-  - [ ] Opcao B
+- **Default assumido pela IA**: <o que será feito se você não alterar>
+- **Opções**:
+  - [ ] Opção A (recomendada)
+  - [ ] Opção B
 - **Resposta do humano**:
 
-## Recem-resolvidas (mover para `specs/decisions.md` na proxima revisao)
+## Recém-resolvidas (mover para `specs/decisions.md` na próxima revisão)
 
 - Nenhuma ainda.

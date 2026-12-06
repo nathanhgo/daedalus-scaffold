@@ -1,15 +1,15 @@
-# Roadmap Pos-MVP: <Projeto>
+# Roadmap Pós-MVP: <Projeto>
 
-Status: rascunho <!-- opcoes: rascunho | em preenchimento | confirmado -->
+Status: rascunho <!-- opções: rascunho | em preenchimento | confirmado -->
 
-> Casa oficial para ideias boas que foram adiadas de proposito para manter `specs/idea.md` e `specs/mvp.md` enxutos.
-> Nao implemente itens daqui sem aprovacao explicita para promover ao MVP.
+> Casa oficial para ideias boas que foram adiadas de propósito para manter `specs/idea.md` e `specs/mvp.md` enxutos.
+> Não implemente itens daqui sem aprovação explícita para promover ao MVP.
 
-## Proximas ondas (pos-MVP)
+## Próximas ondas (pós-MVP)
 
-- [ ] <Ideia adiada 1> | Motivo do adiamento: `<motivo>` | Gatilho para retomar: `<condicao>`
-- [ ] <Ideia adiada 2> | Motivo do adiamento: `<motivo>` | Gatilho para retomar: `<condicao>`
+- [ ] <Ideia adiada 1> | Motivo do adiamento: `<motivo>` | Gatilho para retomar: `<condição>`
+- [ ] <Ideia adiada 2> | Motivo do adiamento: `<motivo>` | Gatilho para retomar: `<condição>`
 
-## Melhorias tecnicas / divida planejada
+## Melhorias técnicas / dívida planejada
 
-- [ ] <Ex.: migrar armazenamento local para banco remoto quando houver multiplos usuarios>
+- [ ] <Ex.: migrar armazenamento local para banco remoto quando houver múltiplos usuários>

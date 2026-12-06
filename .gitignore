@@ -21,6 +21,7 @@ Desktop.ini
 .idea/
 .vscode/*
 !.vscode/extensions.json
+!.vscode/tasks.json
 *.swp
 *.swo
 *~

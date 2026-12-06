@@ -1,30 +1,30 @@
-# Estrategia de Testes: <Projeto>
+# Estratégia de Testes: <Projeto>
 
-Status: rascunho <!-- opcoes: rascunho | em preenchimento | confirmado -->
+Status: rascunho <!-- opções: rascunho | em preenchimento | confirmado -->
 
 > Preenchido junto com `specs/stack.md` na Fase 0 e mantido atualizado sempre que a stack de testes evoluir.
 
 ## 1. Tipos de teste adotados
 
-- [ ] Unitarios (regras de dominio puras, sem I/O)
-- [ ] Integracao (banco, rotas/API, fila, storage)
+- [ ] Unitários (regras de domínio puras, sem I/O)
+- [ ] Integração (banco, rotas/API, fila, storage)
 - [ ] Ponta a ponta / E2E (navegador ou CLI completo)
-- [ ] Smoke test / verificacao guiada manual (`specs/mvp.md`)
+- [ ] Smoke test / verificação guiada manual (`specs/mvp.md`)
 
 ## 2. Comandos que definem "pronto"
 
-- Suite principal: `<comando>`
-- Suite rapida (unitarios durante TDD): `<comando>`
+- Suíte principal: `<comando>`
+- Suíte rápida (unitários durante TDD): `<comando>`
 - Lint / format / typecheck: `<comando>`
-- Cobertura minima (se aplicavel): `<alvo ou N/A>`
+- Cobertura mínima (se aplicável): `<alvo ou N/A>`
 
-## 3. Convencoes de organizacao e fixtures
+## 3. Convenções de organização e fixtures
 
 - Onde os testes vivem:
-- Padrao de nomenclatura de arquivos de teste:
-- O que usa dados reais vs. mocks/fakes (regra geral: isole dominio puro sem mocks; mocke apenas fronteiras externas como HTTP pago ou relogio):
+- Padrão de nomenclatura de arquivos de teste:
+- O que usa dados reais vs. mocks/fakes (regra geral: isole domínio puro sem mocks; mocke apenas fronteiras externas como HTTP pago ou relógio):
 
-## 4. Cenarios criticos obrigatorios
+## 4. Cenários críticos obrigatórios
 
 Liste fluxos que nunca podem regredir:
 
