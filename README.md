@@ -1,12 +1,12 @@
 # Daedalus Scaffold
 
-Estrutura inicial (scaffold) agnóstica de linguagem e ferramenta para desenvolvimento orientado a especificação (Spec-Driven Development) com agentes de IA. Projetada para funcionar nativamente no Antigravity, Claude Code, Codex, Cursor e OpenCode sem depender de serviços externos.
+Estrutura inicial (scaffold) agnóstica de linguagem e ferramenta para desenvolvimento iterativo orientado a especificação viva (Spec-Driven Development) com agentes de IA. Projetada para funcionar nativamente no Antigravity, Claude Code, Codex, Cursor e OpenCode sem depender de serviços externos.
 
 Página do projeto: https://nathanhgo.github.io/daedalus-scaffold/
 
 ## Por que usar em vez de um repositório vazio
 
-- **Especificação antes do código**: 12 documentos em `specs/` no formato de formulário Markdown estruturado (com status `rascunho`, `em preenchimento` e `confirmado`), preenchíveis manualmente offline ou via entrevista com o agente.
+- **Especificação viva e sob demanda (sem cascata)**: 12 formulários Markdown em `specs/` (com status `rascunho`, `em preenchimento` e `confirmado`), preenchidos aos poucos conforme o projeto avança, offline ou via entrevista com o agente.
 - **Menos gasto de tokens e menos retrabalho**: o agente consulta apenas o documento exigido para a tarefa atual, seguindo a tabela de gatilhos de `AGENTS.md`.
 - **Fim da alucinação de stack**: `specs/stack.md` separa o que está implementado hoje (`Real`), o que está planejado (`Aspiracional`) e o que foi explicitamente descartado.
 - **Continuidade real entre sessões e ferramentas**: `specs/mvp.md` funciona como único ledger de status, enquanto `specs/decisions.md` e `specs/logs.md` preservam decisões e armadilhas quando você troca de chat ou de agente.
